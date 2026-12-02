@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How do you take care of yourself?</title>
-<meta name="description" content="An 8 minute, anonymous look at how people in Lagos and Abuja book beauty, wellness and fitness.">
+<meta name="description" content="A 3 minute, anonymous look at how people in Lagos and Abuja book beauty, wellness and fitness.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -91,68 +91,29 @@ const IDEAS=['Seeing verified providers near me, with real prices and free time 
 const IDEA_IDS=[439093256,1604823547,1824278298,1869097072,1398503910,2000698041,1193800228,1471302074,2146969177,2005115656,1201432208];
 const FRUS=[[2039506939,'Not knowing if a provider is good before I go'],[195881601,'Prices not shown upfront'],[505189067,'Back-and-forth on WhatsApp to find a free time'],[329936843,'Paying deposits by transfer to people I don’t know'],[1618965373,'Providers cancelling, running late or not showing up'],[694025749,'Keeping track of all my appointments'],[1914196782,'Trying something new costs too much if I end up not liking it'],[977375381,'Planning a trip across lots of different apps, sites and chats']];
 const CH=[
- {t:'About you',l:'The quick warm-up. Four taps and you’re in.'},
- {t:'Your current habits',l:'Hair, gym, nails, massage… what’s in your self-care rotation?'},
- {t:'What frustrates you',l:'Time to vent. Tap how much each one gets on your nerves.'},
- {t:'Planning, travel and events',l:'Trips, owambes, concerts. How do you get ready?'},
- {t:'Some ideas we’re exploring',l:'Rate fast. Go with your gut.'},
- {t:'How you’d like to pay',l:'Points, bundles, pay as you go. Tell us what feels right.'},
- {t:'Would you use something like this?',l:'Last stretch. You’re nearly done.'}];
+ {t:'About you',l:'The quick warm-up. Three taps and you’re in.'},
+ {t:'How you book today',l:'Hair, gym, nails, massage… and how the money moves.'},
+ {t:'Points or pay direct?',l:'The big one. Tell us what actually feels right to you.'}];
 const Q=[
  {c:0,id:411447294,type:'single',q:'Which city do you live in?',o:['Lagos','Abuja','Other Nigerian city','Outside Nigeria'],req:1},
- {c:0,id:1011846188,type:'text',q:'Which area?',h:'e.g. Lekki, Yaba, Wuse 2',chips:a=>a[411447294]==='Abuja'?['Wuse 2','Maitama','Garki','Gwarinpa','Jabi','Kubwa']:['Lekki','Yaba','Ikeja','Surulere','Ajah','Victoria Island']},
  {c:0,id:1996095337,type:'single',q:'How old are you?',o:['Under 22','22–27','28–34','35–40','Over 40'],req:1},
- {c:0,id:1590423835,type:'single',q:'What best describes your work?',o:['Employed full-time','Self-employed or business owner','Freelancer','Student'],other:1},
  {c:0,id:1074561529,type:'single',q:'In the last 3 months, have you paid for any beauty, wellness or fitness service?',o:['Yes','No'],req:1},
  {c:1,id:1380212906,type:'multi',q:'Which of these have you paid for in the last 3 months?',h:'Pick all that apply.',o:['Hair (braids, locs, sew in, wigs)','Barbing','Nails','Lashes or brows','Makeup','Facials or skincare','Massage or spa','Gym','Pilates','Yoga','Dance class','Personal trainer','Concerts, parties or other paid events'],req:1,two:1},
- {c:1,id:1702113917,type:'single',q:'How often do you book any of these?',o:['Weekly','2–3 times a month','Monthly','Every few months']},
  {c:1,id:1806659041,type:'single',q:'Roughly how much do you spend on them in a typical month?',o:['Under ₦20k','₦20k–50k','₦50k–100k','₦100k–200k','Over ₦200k'],req:1},
- {c:1,id:584502142,type:'multi',q:'How do you usually find a new provider?',h:'Pick all that apply.',o:['Instagram','TikTok','Friend or family','Google','WhatsApp status','Walk past','Booking app'],other:1,two:1},
- {c:1,id:621137955,type:'single',q:'How do you usually book?',o:['WhatsApp or DM','Phone call','Walk in','Website or app','Someone books for me']},
  {c:1,id:136085758,type:'single',q:'How do you usually pay?',o:['Bank transfer','Card','Cash','POS','Deposit then balance']},
- {c:1,id:1842417407,type:'single',q:'Do you ever have the provider come to your home?',o:['Often','Sometimes','Never, but I’d like to','Never']},
- ...FRUS.map(([id,r],i)=>({c:2,id,type:'row',q:'How much does this bother you?',r,o:FR,req:1,n:[i+1,FRUS.length]})),
- {c:2,id:877272065,type:'para',q:'Think of the last time booking one of these went badly. What happened?',h:'Spill. The more detail the better.'},
- {c:2,id:1468526491,type:'para',q:'If you could fix one thing about booking these services, what would it be?'},
- {c:3,id:624229703,type:'single',q:'How often do you travel to another city or country?',o:['Monthly or more','Every few months','Once or twice a year','Rarely']},
- {c:3,id:1981394275,type:'multi',q:'When you travel, which of these do you usually sort out before you leave?',h:'Pick all that apply.',o:['Flights','Where to stay','Getting around','Hair, nails or grooming','Gym, classes or wellness','Events or nightlife','Restaurants','I sort most things out when I get there'],two:1},
- {c:3,id:1667994014,type:'scale',q:'How many different apps, sites or chats do you use to plan one trip?',o:['1','2–3','4–5','6 or more']},
- {c:3,id:394034735,type:'single',q:'How do you usually book flights?',o:['Airline website or app','Travel booking site or app','Travel agent','Someone books for me'],other:1},
- {c:3,id:1906317392,type:'single',q:'When you travel, do you book any self-care at your destination?',h:'Hair, nails, massage, gym, classes.',o:['Always','Sometimes','Never, but I’d like to','Never']},
- {c:3,id:19413314,type:'para',q:'How do you find providers in a city you don’t know?'},
- {c:3,id:999311458,type:'single',q:'Before a big occasion, how do you plan your hair, nails, outfit and so on?',h:'Wedding, birthday, concert, holiday.',o:['Plan weeks ahead','Plan a few days ahead','Last minute','Someone plans for me']},
- {c:3,id:134069875,type:'scale',q:'How many paid events do you go to in a typical month?',h:'Concerts, parties, brunches, festivals.',o:['None','1','2–3','4 or more']},
- {c:3,id:988871060,type:'single',q:'Would you find it useful to see your appointments, classes, events and travel in one calendar?',o:['Very','Somewhat','Not really']},
- ...IDEAS.map((r,i)=>({c:4,id:IDEA_IDS[i],type:'row',q:'How useful would this be to you?',r,o:US,req:1,n:[i+1,IDEAS.length]})),
- {c:4,id:1238822460,type:'multi',max:3,q:'Of everything you just rated, which 3 would matter most?',h:'Pick up to 3.',o:IDEAS},
- {c:4,id:903065887,type:'para',q:'Is there anything you’d want that’s missing from this list?'},
- {c:5,id:1697190868,type:'single',q:'Which way of paying would you prefer?',o:['Pay for each visit separately','A monthly bundle of points I can spend on any service','An unlimited membership for one type of service (e.g. a gym)','A mix: a small monthly bundle, plus pay-per-visit when I need more'],req:1},
- {c:5,id:1082997282,type:'scale',points:1,q:'Imagine paying monthly for points you spend on any service. How appealing is this?',h:'One point is about ₦2,500. Quieter times cost fewer points.',o:['1','2','3','4','5'],ends:['Not at all','Very'],req:1},
- {c:5,id:998404410,type:'single',q:'If these were the options, which would you choose?',o:['20 points for ₦50,000 a month (a few treats)','40 points for ₦95,000 a month','80 points for ₦180,000 a month (weekly self-care)','Top up once when I need it, no monthly plan','None of these'],req:1},
- {c:5,id:1341887799,type:'para',q:'Why did you choose that?'},
- {c:5,id:622946272,type:'price',pre:'For a monthly bundle that covers about 4 services…',q:'At what price would it be so cheap you’d doubt the quality?'},
- {c:5,id:66617107,type:'price',pre:'Same bundle, about 4 services a month…',q:'At what price would it feel like a great deal?'},
- {c:5,id:1964758423,type:'price',pre:'Same bundle, about 4 services a month…',q:'At what price is it getting expensive, but you’d still consider it?'},
- {c:5,id:53597745,type:'price',pre:'Same bundle, about 4 services a month…',q:'At what price is it too expensive to consider?'},
- {c:5,id:232867673,type:'single',q:'If you don’t use all your points in a month, what should happen?',o:['Roll over to next month','Roll over, but with a limit','Refunded','I’d pay less next month']},
- {c:5,id:657267608,type:'single',q:'Would you be comfortable paying for points first, then using them to book, instead of paying each provider directly?',o:['Yes','Maybe, depending on the price','No, I’d rather pay each provider']},
- {c:5,id:1715386765,type:'single',q:'When you’re booking, how would you like prices shown?',o:['In points only','In naira only','Both points and naira']},
- {c:5,id:1362720954,type:'single',q:'If you ran out of points before the month ended, what would you most likely do?',o:['Buy a one-off top-up','Move to a bigger monthly bundle','Pay for that visit in naira','Wait until next month']},
- {c:5,id:1621881575,type:'single',q:'How long should points last before they expire?',o:['1 month','3 months','6 months','They should never expire']},
- {c:5,id:1669497975,type:'multi',q:'Which of these would you be interested in?',h:'Pick all that apply.',o:['Gifting points to a friend or family member','Sharing one bundle with a partner or friends','Earning bonus points for inviting friends','Getting points from my employer or health insurer as a staff benefit','None of these']},
- {c:5,id:352976000,type:'multi',q:'What would make you comfortable paying upfront?',h:'Pick all that apply.',o:['Verified providers','Real reviews','Free cancellation','Cancel the plan anytime','A free or cheap first month','Refund if a provider doesn’t show','A friend recommended it'],two:1},
- {c:5,id:396985948,type:'single',q:'How would you prefer to pay?',o:['Card','Bank transfer','USSD','Payment app or wallet'],two:1},
- {c:6,id:94176513,type:'scale',q:'If a service did the things you rated most useful, how likely would you be to try it in the next 3 months?',o:['1','2','3','4','5'],ends:['Very unlikely','Very likely'],req:1},
- {c:6,id:937423140,type:'para',q:'What would make you choose it over how you book today?'},
- {c:6,id:1248706716,type:'multi',q:'What would stop you from using it?',h:'Pick all that apply.',o:['Price','Don’t trust paying upfront','My usual provider isn’t on it','I prefer WhatsApp','Not in my area','Too many apps already'],other:1,two:1},
- {c:6,id:1612589848,type:'single',q:'Would you rather use it on a website in your phone browser, or as an app you download?',o:['Website is fine','I’d want an app','No preference']},
- {c:6,id:1403953036,type:'scale',eleven:1,q:'Would you recommend something like this to a friend?',o:['0','1','2','3','4','5','6','7','8','9','10'],ends:['Not at all','Definitely']}
+ {c:1,id:329936843,type:'row',q:'How much does this bother you?',r:'Paying deposits by transfer to people I don’t know',o:FR,n:[1,1]},
+ {c:2,id:1697190868,type:'single',q:'Which way of paying would you prefer?',o:['Pay for each visit separately','A monthly bundle of points I can spend on any service','An unlimited membership for one type of service (e.g. a gym)','A mix: a small monthly bundle, plus pay-per-visit when I need more'],req:1},
+ {c:2,id:1082997282,type:'scale',points:1,q:'Imagine paying monthly for points you spend on any service. How appealing is this?',h:'One point is about ₦2,500. Quieter times cost fewer points.',o:['1','2','3','4','5'],ends:['Not at all','Very'],req:1},
+ {c:2,id:998404410,type:'single',q:'If these were the options, which would you choose?',o:['20 points for ₦50,000 a month (a few treats)','40 points for ₦95,000 a month','80 points for ₦180,000 a month (weekly self-care)','Top up once when I need it, no monthly plan','None of these'],req:1},
+ {c:2,id:1341887799,type:'para',q:'Why did you choose that?'},
+ {c:2,id:657267608,type:'single',q:'Would you be comfortable paying for points first, then using them to book, instead of paying each provider directly?',o:['Yes','Maybe, depending on the price','No, I’d rather pay each provider']},
+ {c:2,id:352976000,type:'multi',q:'What would make you comfortable paying upfront?',h:'Pick all that apply.',o:['Verified providers','Real reviews','Free cancellation','Cancel the plan anytime','A free or cheap first month','Refund if a provider doesn’t show','A friend recommended it'],two:1}
 ];
 // steps: welcome, chapter cards, questions, done
 const steps=[{k:'welcome'}];
 Q.forEach((q,i)=>{if(i===0||Q[i-1].c!==q.c)steps.push({k:'chap',c:q.c});steps.push({k:'q',q})});
 steps.push({k:'done'});
-const KEY='irin-survey-v1';
+const KEY='irin-survey-v2';
 let st={a:{},other:{},i:0,hist:[],sent:false};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&!s.sent)st=Object.assign(st,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
@@ -165,7 +126,7 @@ function progress(){
  const s=steps[st.i];let p;
  if(s.k==='welcome')p=0;else if(s.k==='done')p=100;else{const qi=s.k==='q'?Q.indexOf(s.q):Q.findIndex(q=>q.c===s.c);p=Math.round(qi/qCount*100)}
  $('#bar').style.width=p+'%';
- $('#chapLbl').textContent=s.k==='q'||s.k==='chap'?`${(s.c??s.q.c)+1} of 7 · ${CH[s.c??s.q.c].t}`:'Ìrìn · Self-care survey';
+ $('#chapLbl').textContent=s.k==='q'||s.k==='chap'?`${(s.c??s.q.c)+1} of ${CH.length} · ${CH[s.c??s.q.c].t}`:'Ìrìn · Self-care survey';
  $('#back').hidden=!st.hist.length||s.k==='done';
 }
 function go(n){st.hist.push(st.i);st.i=n;save();render();window.scrollTo(0,0)}
@@ -200,14 +161,14 @@ function render(){
  progress();const s=steps[st.i];
  if(s.k==='welcome'){
   app.innerHTML=`<div class="screen"><div class="hero">${heroSVG()}</div><h1>How do you take care of yourself?</h1>
-  <p>We’re learning how people in Lagos and Abuja book beauty, wellness and fitness, and how they plan for trips and big occasions.</p>
-  <p class="small">About 8 minutes · mostly taps · no right answers · anonymous</p></div>`;
+  <p>We’re learning how people in Lagos and Abuja pay for beauty, wellness and fitness: straight to the provider, or with prepaid points.</p>
+  <p class="small">About 3 minutes · mostly taps · no right answers · anonymous</p></div>`;
   foot.innerHTML=`<button class="btn alt" id="nx">${answeredCount()?'Pick up where you left off':'Let’s go'} →</button>`;
   $('#nx').onclick=()=>answeredCount()&&st.resume?go(st.resume):next();return;
  }
  if(s.k==='chap'){
   const c=CH[s.c];
-  app.innerHTML=`<div class="screen"><div class="chapnum">${s.c+1}</div><p class="chap">Chapter ${s.c+1} of 7</p><h1>${esc(c.t)}</h1><p class="help">${esc(c.l)}</p></div>`;
+  app.innerHTML=`<div class="screen"><div class="chapnum">${s.c+1}</div><p class="chap">Chapter ${s.c+1} of ${CH.length}</p><h1>${esc(c.t)}</h1><p class="help">${esc(c.l)}</p></div>`;
   foot.innerHTML='<button class="btn alt" id="nx">Start →</button>';$('#nx').onclick=next;$('#nx').focus();return;
  }
  if(s.k==='done')return finish();
@@ -263,17 +224,12 @@ document.addEventListener('keydown',e=>{
  if(n>=1&&n<=opts.length&&s.q.type!=='scale')opts[n-1].click();
 });
 function persona(){
- const a=st.a;
+ const a=st.a,w=a[1697190868]||'';
  if(a[1074561529]==='No')return['The Fresh Start','You haven’t booked anything lately, and that tells us a lot too. Thank you.'];
- const svc=a[1380212906]||[];const fit=svc.filter(s=>['Gym','Pilates','Yoga','Dance class','Personal trainer'].includes(s)).length;
- const glam=svc.filter(s=>['Hair (braids, locs, sew in, wigs)','Barbing','Nails','Lashes or brows','Makeup'].includes(s)).length;
- const plan=a[999311458]==='Plan weeks ahead';const trav=['Monthly or more','Every few months'].includes(a[624229703]);
- if(trav&&svc.length>=3)return['The Jet-Set Glow','Your self-care travels with you. New city, same standards.'];
- if(fit>=2&&fit>=glam)return['The Wellness Regular','Classes booked, body moving. Consistency is your love language.'];
- if(glam>=3)return['The Always-Ready Icon','Hair done, nails done, ready for any owambe at short notice.'];
- if(plan)return['The Soft Life Planner','Weeks ahead, everything sorted. You don’t do last minute.'];
- if(a[999311458]==='Last minute')return['The Spontaneous Glow-Getter','Who needs a plan? You find a slot and you make it work.'];
- return['The Treat Yourself Type','A little self-care, when it counts. You know what you like.'];
+ if(w.startsWith('Pay for each'))return['The Pay-As-You-Go Purist','You pay for what you use, when you use it. No plans, no strings.'];
+ if(w.startsWith('A monthly bundle'))return['The Points Collector','A pot of points ready to spend on whatever the week needs. Soft life, budgeted.'];
+ if(w.startsWith('An unlimited'))return['The Loyal Regular','You’ve found your thing and you’re sticking with it. Same gym, same glow.'];
+ return['The Best of Both','A little bundle for routine, pay-as-you-go for the extras. Flexible, like you.'];
 }
 async function finish(){
  $('#back').hidden=true;foot.innerHTML='';
